@@ -1,0 +1,31 @@
+{
+  "apiVersion": 3,
+  "name": "plugin-boilerplate/example",
+  "title": "Example Block",
+  "category": "text",
+  "description": "Display an example item from the plugin boilerplate",
+  "icon": "layout",
+  "attributes": {
+    "exampleId": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    }
+  },
+  "example": {
+    "attributes": {
+      "exampleId": 1
+    }
+  },
+  "render": "file:./render.php"
+}

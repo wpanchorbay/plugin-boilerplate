@@ -1,0 +1,12 @@
+/* Page-specific styles */
+
+.plugin-boilerplate-page-header {
+	margin-bottom: 24px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #eee;
+}
+
+.plugin-boilerplate-empty {
+	padding: 60px 20px;
+	text-align: center;
+}

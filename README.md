@@ -284,4 +284,4 @@ For issues, feature requests, or contributions, please refer to the documentatio
 ---
 
 **Ready to customize?** Start by renaming the plugin, updating the CPT/API endpoints, and building your feature!
-# plugin-boilerplate
+
