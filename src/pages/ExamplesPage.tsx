@@ -5,7 +5,6 @@ import { useToast } from '@/context/ToastContext';
 import { useExampleStore } from '@/store/exampleStore';
 import ExampleTable from '@/components/Example/ExampleTable';
 import ExampleForm from '@/components/Example/ExampleForm';
-import '../styles/pages.css';
 
 const ExamplesPage: React.FC = () => {
 	const navigate = useNavigate();
@@ -64,7 +63,7 @@ const ExamplesPage: React.FC = () => {
 	return (
 		<div className="plugin-boilerplate-page">
 			<div className="plugin-boilerplate-page-header">
-				<h2>Examples</h2>
+				<h2 className="plugin-boilerplate-page-title">Examples</h2>
 				<button
 					className="plugin-boilerplate-button button-primary"
 					onClick={() => setShowForm( ! showForm )}

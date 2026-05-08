@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { routes } from '@/utils/routes';
-import '../styles/layout.css';
 
 interface AdminLayoutProps {
 	children: React.ReactNode;
@@ -22,9 +21,11 @@ const AdminLayout: React.FC<AdminLayoutProps> = ( { children } ) => {
 						<Link
 							key={route.path}
 							to={route.path}
-							className={`plugin-boilerplate-nav-link ${ 
-								currentPath === route.path ? 'active' : '' 
-							}`}
+							className={
+								currentPath === route.path
+									? 'plugin-boilerplate-nav-link plugin-boilerplate-nav-link-active'
+									: 'plugin-boilerplate-nav-link'
+							}
 						>
 							{route.label}
 						</Link>

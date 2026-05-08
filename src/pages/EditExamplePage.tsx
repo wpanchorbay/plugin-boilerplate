@@ -29,7 +29,11 @@ const EditExamplePage: React.FC = () => {
 	};
 
 	if ( loading ) {
-		return <div>Loading...</div>;
+		return (
+			<div className="plugin-boilerplate-page">
+				<div className="plugin-boilerplate-card">Loading...</div>
+			</div>
+		);
 	}
 
 	if ( error ) {
@@ -38,7 +42,11 @@ const EditExamplePage: React.FC = () => {
 
 	return (
 		<div className="plugin-boilerplate-page">
-			<h2>{id ? 'Edit Example' : 'New Example'}</h2>
+			<div className="plugin-boilerplate-page-header">
+				<h2 className="plugin-boilerplate-page-title">
+					{id ? 'Edit Example' : 'New Example'}
+				</h2>
+			</div>
 			<ExampleForm
 				initialData={example}
 				onSubmit={handleSubmit}

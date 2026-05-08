@@ -68,6 +68,7 @@ const ExampleForm: React.FC<ExampleFormProps> = ( {
 						type="color"
 						value={data.color}
 						onChange={( e ) => handleChange( 'color', e.target.value )}
+						className="plugin-boilerplate-color"
 					/>
 				</div>
 

@@ -1,3 +1,244 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@config "../../tailwind.config.js";
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities";
+
+/* =========================
+ * Scoped base reset
+ * =========================
+ * Tailwind preflight is disabled (see tailwind.config.js) to avoid breaking WP.
+ * We still apply a minimal, fully-scoped reset similar to ProductBay.
+ */
+
+#plugin-boilerplate-root h1,
+#plugin-boilerplate-root h2,
+#plugin-boilerplate-root h3,
+#plugin-boilerplate-root h4,
+#plugin-boilerplate-root h5,
+#plugin-boilerplate-root h6,
+#plugin-boilerplate-root p,
+#plugin-boilerplate-root table,
+#plugin-boilerplate-root thead,
+#plugin-boilerplate-root tbody,
+#plugin-boilerplate-root tr,
+#plugin-boilerplate-root th,
+#plugin-boilerplate-root td {
+	margin: 0;
+}
+
+#plugin-boilerplate-root,
+#plugin-boilerplate-root *,
+#plugin-boilerplate-root ::before,
+#plugin-boilerplate-root ::after {
+	box-sizing: border-box;
+	border-width: 0;
+	border-style: solid;
+}
+
+#plugin-boilerplate-root {
+	position: relative;
+	min-height: calc(100vh - 32px);
+}
+
+#plugin-boilerplate-root a {
+	text-decoration: none;
+}
+
+/* WP Admin layout overrides (scoped to our plugin admin screen container) */
+#wpcontent {
+	padding: 0 !important;
+}
+
+#wpfooter {
+	display: none !important;
+}
+
+#wpbody-content {
+	padding: 0 !important;
+}
+
+/* =========================
+ * Component class mapping
+ * =========================
+ * The React UI uses semantic class names (plugin-boilerplate-*).
+ * We implement them with Tailwind utilities via @apply.
+ */
+
+@layer components {
+	#plugin-boilerplate-root .plugin-boilerplate-layout {
+		@apply flex min-h-[calc(100vh-32px)] bg-wp-bg text-slate-800;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-sidebar {
+		@apply w-64 shrink-0 border-r border-wp-border bg-white;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-sidebar-header {
+		@apply flex items-center justify-between border-b border-wp-border px-4 py-3;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-nav {
+		@apply px-2 py-3;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-nav-link {
+		@apply block rounded px-3 py-2 text-sm text-slate-700 hover:bg-slate-100;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-nav-link-active {
+		@apply bg-slate-100 font-medium text-slate-900;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-main {
+		@apply flex-1;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-container {
+		@apply mx-auto w-full max-w-6xl p-6;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-page {
+		@apply space-y-4;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-page-header {
+		@apply flex items-center justify-between gap-3;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-page-title {
+		@apply text-xl font-semibold leading-6 text-slate-900;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-card {
+		@apply rounded border border-wp-border bg-white p-4;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-settings-form {
+		@apply rounded border border-wp-border bg-white p-4;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-settings-form {
+		@apply space-y-4;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-error {
+		@apply rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-empty {
+		@apply rounded border border-dashed border-wp-border bg-white p-8 text-center text-sm text-slate-600;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-form {
+		@apply space-y-4;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-form-group {
+		@apply space-y-1;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-form-group label {
+		@apply block text-sm font-medium text-slate-700;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-checkbox-label {
+		@apply inline-flex items-center gap-2 text-sm font-medium text-slate-700;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-form-row {
+		@apply grid grid-cols-1 gap-4 md:grid-cols-2;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-input,
+	#plugin-boilerplate-root .plugin-boilerplate-textarea,
+	#plugin-boilerplate-root .plugin-boilerplate-select {
+		@apply w-full rounded border border-wp-border bg-white px-3 py-2 text-sm text-slate-900;
+		@apply focus:outline-none focus:ring-2 focus:ring-wp-btn/20 focus:border-wp-btn;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-checkbox {
+		@apply h-4 w-4 rounded border border-wp-border;
+		@apply accent-wp-btn;
+		@apply focus:outline-none focus:ring-2 focus:ring-wp-btn/20;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-color {
+		@apply h-9 w-14 rounded border border-wp-border bg-white p-1;
+		@apply focus:outline-none focus:ring-2 focus:ring-wp-btn/20;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-textarea {
+		@apply min-h-28;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-form-actions {
+		@apply flex items-center gap-2;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-button {
+		@apply inline-flex items-center justify-center rounded border border-wp-border bg-white px-3 py-2 text-sm text-slate-800 hover:bg-slate-50;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-button.button-primary {
+		@apply border-transparent bg-wp-btn text-white hover:bg-wp-btn-hover;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-button.button-small {
+		@apply px-2 py-1 text-xs;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-button.button-danger {
+		@apply border-transparent bg-red-600 text-white hover:bg-red-700;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-table {
+		@apply w-full border-collapse;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-table th {
+		@apply border-b border-wp-border px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-slate-600;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-table td {
+		@apply border-b border-slate-100 px-3 py-2 text-sm text-slate-800;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-table tbody tr:hover td {
+		@apply bg-slate-50;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-title {
+		@apply space-y-1;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-title strong {
+		@apply block font-medium text-slate-900;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-title small {
+		@apply block text-xs text-slate-500;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-actions {
+		@apply flex items-center gap-2;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-badge {
+		@apply inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-badge-draft {
+		@apply border-amber-200 bg-amber-50 text-amber-800;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-badge-active {
+		@apply border-emerald-200 bg-emerald-50 text-emerald-800;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-badge-inactive {
+		@apply border-slate-200 bg-slate-100 text-slate-700;
+	}
+
+	#plugin-boilerplate-root .plugin-boilerplate-badge-published {
+		@apply border-emerald-200 bg-emerald-50 text-emerald-800;
+	}
+}
