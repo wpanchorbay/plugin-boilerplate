@@ -75,15 +75,35 @@ class ExampleRepository {
 			return null;
 		}
 
-		// Save meta data.
-		if ( ! empty( $data['description'] ) ) {
-			update_post_meta( $post_id, 'description', sanitize_textarea_field( $data['description'] ) );
+		// Save meta data, including explicit clears on update.
+		if ( array_key_exists( 'description', $data ) ) {
+			$description = sanitize_textarea_field( (string) $data['description'] );
+
+			if ( '' === $description ) {
+				delete_post_meta( $post_id, 'description' );
+			} else {
+				update_post_meta( $post_id, 'description', $description );
+			}
 		}
-		if ( ! empty( $data['color'] ) ) {
-			update_post_meta( $post_id, 'color', sanitize_hex_color( $data['color'] ) );
+
+		if ( array_key_exists( 'color', $data ) ) {
+			$color = sanitize_hex_color( $data['color'] );
+
+			if ( empty( $color ) ) {
+				delete_post_meta( $post_id, 'color' );
+			} else {
+				update_post_meta( $post_id, 'color', $color );
+			}
 		}
-		if ( ! empty( $data['status'] ) ) {
-			update_post_meta( $post_id, 'status', sanitize_key( $data['status'] ) );
+
+		if ( array_key_exists( 'status', $data ) ) {
+			$status = sanitize_key( (string) $data['status'] );
+
+			if ( '' === $status ) {
+				delete_post_meta( $post_id, 'status' );
+			} else {
+				update_post_meta( $post_id, 'status', $status );
+			}
 		}
 
 		// Log the action.
