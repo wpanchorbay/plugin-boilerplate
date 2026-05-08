@@ -78,12 +78,18 @@ class Admin {
 			return;
 		}
 
+		$script_path = Constants::get_path() . 'assets/js/index.js';
+		$style_path  = Constants::get_path() . 'assets/css/admin.css';
+
+		$script_ver = file_exists( $script_path ) ? (string) filemtime( $script_path ) : Constants::get_version();
+		$style_ver  = file_exists( $style_path ) ? (string) filemtime( $style_path ) : Constants::get_version();
+
 		// Enqueue React bundle.
 		wp_enqueue_script(
 			'plugin-boilerplate-admin',
 			Constants::get_url() . 'assets/js/index.js',
 			[ 'wp-element', 'wp-components', 'wp-i18n' ],
-			Constants::get_version(),
+			$script_ver,
 			true
 		);
 
@@ -92,7 +98,7 @@ class Admin {
 			'plugin-boilerplate-admin',
 			Constants::get_url() . 'assets/css/admin.css',
 			[],
-			Constants::get_version()
+			$style_ver
 		);
 
 		// Pass data to React app.
