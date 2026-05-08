@@ -17,7 +17,7 @@ A professional WordPress plugin boilerplate with a modern architecture, includin
 
 - WordPress 6.8+
 - PHP 7.4+
-- Node.js 16+ (for development)
+- Node.js 16+ (for development) and `pnpm`
 - Composer (for PHP dependencies)
 
 ## Installation
@@ -25,7 +25,7 @@ A professional WordPress plugin boilerplate with a modern architecture, includin
 1. Clone or download the plugin to `wp-content/plugins/plugin-boilerplate/`
 2. Install dependencies:
    ```bash
-   npm install
+   pnpm install
    composer install
    ```
 3. Activate the plugin in WordPress admin
@@ -36,26 +36,26 @@ A professional WordPress plugin boilerplate with a modern architecture, includin
 ### Start Development Server
 
 ```bash
-npm start
+pnpm run start
 ```
 
-This runs webpack dev server and Tailwind CSS watch mode in parallel.
+This runs the webpack dev server and Tailwind CSS watch mode in parallel (via the `start` script).
 
 ### Build for Production
 
 ```bash
-npm run build
+pnpm run build
 ```
 
-Compiles React bundle and Tailwind CSS to `assets/` folder.
+Compiles the React bundle and Tailwind CSS to the `assets/` folder.
 
 ### PHP Code Standards
 
 ```bash
-npm run lint:php
+pnpm run lint:php
 ```
 
-Runs PHPCodeSniffer with WordPress coding standards.
+Runs PHPCodeSniffer with WordPress coding standards (calls `vendor/bin/phpcs`).
 
 ## Usage
 
@@ -258,12 +258,12 @@ GET /wp-json/plugin-boilerplate/v1/system
 
 1. Build for production:
    ```bash
-   npm run build
+   pnpm run build
    ```
 
 2. Run code standards check:
    ```bash
-   npm run lint:php
+   pnpm run lint:php
    ```
 
 3. Package the plugin:

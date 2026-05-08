@@ -11,11 +11,21 @@ echo ""
 # Check if node_modules exists
 if [ ! -d "node_modules" ]; then
 	echo "Installing dependencies..."
-	npm install
+	if command -v pnpm >/dev/null 2>&1; then
+		pnpm install
+	else
+		echo "pnpm is required for this project"
+		exit 1
+	fi
 fi
 
 # Build
-npm run build
+if command -v pnpm >/dev/null 2>&1; then
+  pnpm run build
+else
+  echo "pnpm is required for this project"
+  exit 1
+fi
 
 echo ""
 echo "Build complete! Check assets/ folder for compiled files."
