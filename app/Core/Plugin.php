@@ -34,13 +34,13 @@ class Plugin {
 
 		// Initialize activity logging.
 		add_action( 'plugin_boilerplate_daily_log_prune', [ new ActivityLog(), 'prune' ] );
-	}
 
 		// Initialize frontend components.
 		if ( ! is_admin() ) {
 			new \WpBoilerplate\Frontend\Shortcode();
 			new \WpBoilerplate\Frontend\AjaxRenderer();
 		}
+	}
 
 	/**
 	 * Register custom post type: boilerplate_example

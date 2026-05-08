@@ -29,6 +29,31 @@ define( 'PLUGIN_BOILERPLATE_URL', plugin_dir_url( __FILE__ ) );
 define( 'PLUGIN_BOILERPLATE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PLUGIN_BOILERPLATE_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 
+// Bootstrap autoloading early so activation hooks can resolve classes.
+$plugin_boilerplate_composer_autoload = PLUGIN_BOILERPLATE_PATH . 'vendor/autoload.php';
+if ( file_exists( $plugin_boilerplate_composer_autoload ) ) {
+	require_once $plugin_boilerplate_composer_autoload;
+} else {
+	\spl_autoload_register(
+		static function ( $class ) {
+			$prefix = __NAMESPACE__ . '\\';
+			if ( strpos( $class, $prefix ) !== 0 ) {
+				return;
+			}
+
+			$relative = substr( $class, strlen( $prefix ) );
+			$relative = str_replace( '\\', '/', $relative );
+			$file     = PLUGIN_BOILERPLATE_PATH . 'app/' . $relative . '.php';
+
+			if ( file_exists( $file ) ) {
+				require_once $file;
+			}
+		},
+		true,
+		true
+	);
+}
+
 // Load environment variables (development only).
 if ( file_exists( PLUGIN_BOILERPLATE_PATH . '.env' ) ) {
 	if ( class_exists( 'Dotenv\Dotenv' ) ) {
@@ -83,11 +108,6 @@ function plugin_boilerplate_init() {
 		false,
 		dirname( PLUGIN_BOILERPLATE_PLUGIN_BASENAME ) . '/languages'
 	);
-
-	// Load Composer autoloader.
-	if ( file_exists( PLUGIN_BOILERPLATE_PATH . 'vendor/autoload.php' ) ) {
-		require_once PLUGIN_BOILERPLATE_PATH . 'vendor/autoload.php';
-	}
 
 	// Initialize the main plugin class.
 	$plugin = new Core\Plugin();
