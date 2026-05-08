@@ -8,7 +8,6 @@
 namespace WpBoilerplate\Api;
 
 use WpBoilerplate\Http\ApiController;
-use WpBoilerplate\Core\Constants;
 
 class SettingsController extends ApiController {
 	/**
@@ -36,10 +35,14 @@ class SettingsController extends ApiController {
 		}
 
 		$current = get_option( 'plugin_boilerplate_settings', $this->get_default_settings() );
-		$new      = $rest_request->get_json_params();
+		$new     = $rest_request->get_json_params();
+
+		if ( ! is_array( $new ) ) {
+			return $this->error( __( 'Invalid settings payload', 'plugin-boilerplate' ), 400 );
+		}
 
 		// Merge with existing settings.
-		$settings = wp_parse_args( $new, $current );
+		$settings = wp_parse_args( $this->sanitize_settings( $new ), $current );
 
 		// Update option.
 		update_option( 'plugin_boilerplate_settings', $settings );
@@ -60,5 +63,38 @@ class SettingsController extends ApiController {
 			'items_per_page'  => 10,
 			'auto_sync'       => false,
 		];
+	}
+
+	/**
+	 * Sanitize settings payload against the supported schema.
+	 *
+	 * @param array $settings Raw settings payload.
+	 *
+	 * @return array
+	 */
+	private function sanitize_settings( array $settings ) {
+		$sanitized = [];
+
+		if ( array_key_exists( 'enabled', $settings ) ) {
+			$sanitized['enabled'] = rest_sanitize_boolean( $settings['enabled'] );
+		}
+
+		if ( array_key_exists( 'primary_color', $settings ) ) {
+			$sanitized['primary_color'] = sanitize_hex_color( $settings['primary_color'] ) ?: '#3858e9';
+		}
+
+		if ( array_key_exists( 'show_table', $settings ) ) {
+			$sanitized['show_table'] = rest_sanitize_boolean( $settings['show_table'] );
+		}
+
+		if ( array_key_exists( 'items_per_page', $settings ) ) {
+			$sanitized['items_per_page'] = max( 1, min( 100, (int) $settings['items_per_page'] ) );
+		}
+
+		if ( array_key_exists( 'auto_sync', $settings ) ) {
+			$sanitized['auto_sync'] = rest_sanitize_boolean( $settings['auto_sync'] );
+		}
+
+		return $sanitized;
 	}
 }
