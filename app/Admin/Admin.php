@@ -80,15 +80,22 @@ class Admin {
 
 		$script_path = Constants::get_path() . 'assets/js/index.js';
 		$style_path  = Constants::get_path() . 'assets/css/admin.css';
+		$asset_path  = Constants::get_path() . 'assets/js/index.asset.php';
 
-		$script_ver = file_exists( $script_path ) ? (string) filemtime( $script_path ) : Constants::get_version();
+		$asset_data = file_exists( $asset_path ) ? require $asset_path : [];
+		$dependencies = ! empty( $asset_data['dependencies'] ) && is_array( $asset_data['dependencies'] )
+			? $asset_data['dependencies']
+			: [ 'wp-element', 'wp-components', 'wp-i18n' ];
+		$script_ver = ! empty( $asset_data['version'] )
+			? (string) $asset_data['version']
+			: ( file_exists( $script_path ) ? (string) filemtime( $script_path ) : Constants::get_version() );
 		$style_ver  = file_exists( $style_path ) ? (string) filemtime( $style_path ) : Constants::get_version();
 
 		// Enqueue React bundle.
 		wp_enqueue_script(
 			'plugin-boilerplate-admin',
 			Constants::get_url() . 'assets/js/index.js',
-			[ 'wp-element', 'wp-components', 'wp-i18n' ],
+			$dependencies,
 			$script_ver,
 			true
 		);
