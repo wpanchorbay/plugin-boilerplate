@@ -120,7 +120,7 @@ With custom title:
 
 ### Gutenberg Block
 
-Use the "Example Block" in the block editor to display examples. Select an example from the block inspector.
+The included "Example Block" is a minimal server-rendered scaffold. It demonstrates block registration and PHP rendering, but it does not yet include an editor-side example picker in the inspector.
 
 ## Project Structure
 
@@ -284,4 +284,3 @@ For issues, feature requests, or contributions, please refer to the documentatio
 ---
 
 **Ready to customize?** Start by renaming the plugin, updating the CPT/API endpoints, and building your feature!
-

@@ -4,7 +4,7 @@
 # Creates a zip file of the plugin ready for distribution
 
 PLUGIN_NAME="plugin-boilerplate"
-VERSION=$(grep -oP '(?<="version":\s")[^"]*' package.json | head -1)
+VERSION=$(node -p "require('./package.json').version")
 
 echo "Packaging $PLUGIN_NAME v$VERSION..."
 
@@ -19,11 +19,13 @@ mkdir -p dist
 rsync -av \
 	--exclude='.git' \
 	--exclude='.gitignore' \
+	--exclude='.history' \
 	--exclude='node_modules' \
 	--exclude='dist' \
 	--exclude='.env' \
 	--exclude='*.log' \
 	--exclude='scripts' \
+	--exclude='temp_logs' \
 	./ "dist/$PLUGIN_NAME/"
 
 # Create zip archive
